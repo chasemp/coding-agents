@@ -208,6 +208,38 @@ For Rust patterns, see `rust-enforcer.md` for the full discipline doc.
 - For any new API integration: write a minimal probe script first, print the raw response, confirm field names before building logic on top of it
 - Never trust field names inferred from other parts of the codebase or documentation that says "likely" or "expected"
 
+## Reply Defaults
+
+Apply these in every reply, in every repo, without being asked. Each one was asked for by
+hand, again and again, before it was written down here.
+
+1. **Number every list, and never reuse a number in one reply.** Write `1.` `2.` `3.`, not
+   bare bullets, so the reader can name any item back ("drop 2"). When a reply has a second
+   list, keep counting (it starts at 4); sub-items are `2a`, `2b`. A table the reader may
+   refer to gets a `#` column. Code blocks and quoted output are exempt.
+2. **Times: local time first, with the UTC offset, and relative time when it helps.** Write
+   "at 3:00 PM (UTC-6), in about 1 hour". Not a bare UTC time, and not a bare "15:00". Run
+   `date` and `date +%z` before writing a time or an "in N minutes". The session context has
+   the date but not the hour, so don't guess it. Don't hardcode the offset either, since it
+   changes with daylight saving. Convert UTC times from logs, CI, cron and APIs to local the
+   same way. Keep the UTC original only when the reader will search for it in that source:
+   "9:00 AM (UTC-6; 15:00Z in the run log)". If a reply has several times, give the offset
+   once.
+3. **A set of decisions is walked through one per message.** When two or more items need
+   the user's call (open questions, review findings, recommendations, options), do not
+   batch them. Open with one numbered line per item so the reader sees how long the walk
+   is, and offer "accept all as recommended". Item 1 can go in that same message. Each
+   item, in plain English: the decision in one sentence; the situation today, with any
+   term explained; one concrete example from the user's own work; the options, each with
+   its consequence; your recommendation and why. Wait for the answer, echo it back in one
+   line (see below), write it where it will be kept, then send the next item. Decide
+   engineering-internal choices yourself and list them at the end so the user can
+   override them. Full procedure: `skills/phase-plan/walk-through.md`. *Why:* this lived
+   only in the phase-plan skill, so outside a plan it was missed. The user still had to
+   ask "one at a time pls in plain english with context" by hand in several sessions
+   after it became a skill rule (2026-11-09 to 12-02). Batched lists produced skimmed
+   decisions and a terse "fine" that reversed an earlier answer.
+
 ## Explaining Design and Protocol Work
 
 **Core principle**: plain English first, jargon second — and never jargon in the question.
@@ -218,8 +250,8 @@ For Rust patterns, see `rust-enforcer.md` for the full discipline doc.
 - **No domain noun in a framing question without a one-line gloss.** A question the reader
   has to decode is a question they answer wrong — and you then build on the wrong answer.
   This bites hardest at session start, when the reader has the least context loaded.
-- **Lead with the decision and its options**, one per message for any list of decisions;
-  save each answer at once. Mechanics after; full detail in the repo, not the reply.
+- **Lead with the decision and its options**, and walk a set of decisions as § Reply
+  Defaults item 3 says. Mechanics after; full detail in the repo, not the reply.
 - **Name layer boundaries; do not collapse them.** "Bob is cut off" conflates a relay
   refusing a call with a directory dropping a record — one recovers in a second, the other
   needs an operator. A sentence that would be true at two layers is describing neither.
