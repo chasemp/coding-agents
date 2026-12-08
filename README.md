@@ -48,7 +48,7 @@ TRACKING, DEPLOYMENT, DECISIONS, ARCHITECTURE, PATTERN, REPO-GRAMMAR) plus
 | `agents.md` | Agent setup guide, orchestration sequences, and decision tree |
 | `*.md` (root) | Agent definitions (tdd-guardian, py-enforcer, pr-reviewer, etc.) |
 | `skills/` | On-demand skill definitions (testing-anti-patterns, hexagonal-architecture, etc.) |
-| `commands/` | Slash commands (pr, generate-pr-review) |
+| `commands/` | Slash commands (pr, generate-pr-review, trim-deps) |
 | `hooks/` | Programmatic TDD enforcement for Claude Code and git |
 | `scripts/` | Repo checks: the phase-plan structure check, the `/audit` shell checks, and their tests |
 

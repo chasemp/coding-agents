@@ -117,6 +117,7 @@ For Rust patterns, see `rust-enforcer.md` for the full discipline doc.
 
 **Quick reference:**
 - **Fail loud, fail early** - no silent fallbacks or degraded modes. If a dependency, library, or operation fails, raise/throw immediately. Never silently fall back to an alternative approach unless the user has explicitly defined fallback behavior for that case.
+- **A new dependency needs a reason** - before adding a third-party library, check the standard library and the libraries the project already has. If you still add one, say what it is for and why those did not cover it. Every dependency should justify its maintenance cost; so should every hand-written replacement, so never hand-roll crypto, auth, or parsers for untrusted input. To prune existing dependencies, the user runs `/trim-deps`.
 - No data mutation - immutable data structures only
 - Pure functions wherever possible
 - No nested if/else - use early returns or composition

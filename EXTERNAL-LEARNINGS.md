@@ -73,6 +73,53 @@ the author's framing>
 
 <!-- New entries added below in reverse-chronological order (newest first). -->
 
+## 2026-12-08: Trim Reaper dependency-reduction workflow (Jim Manico)
+
+**Source type:** raw content
+**Reference:** Text pasted into a session by the repo owner on 2026-12-08, attributed to Jim Manico. Original URL not recorded.
+**Upstream (if git):** not known
+**Reviewed version:** the pasted text as of 2026-12-08
+**Review report:** `plans/external-learn-trim-reaper.md`
+**Author / publisher:** Jim Manico
+
+**Source summary:** An eight-pass prompt sequence for reducing third-party
+dependencies, run one pass at a time: remove unused, use the standard
+library, replace simple utilities, consolidate overlaps, cut heavy trees,
+separate dev from production scope, evaluate larger replacements, verify.
+Ends with a fixed report format and the principle "Every dependency should
+justify its maintenance cost. So should every replacement."
+
+**Takeaways:**
+- **Adopted:** The eight passes, their order, and the report format, as
+  `commands/trim-deps.md`. The closing principle, quoted.
+- **Adapted:** Added per-pass rules from our own workflow: start from a
+  committed green state and the repo's declared gate; one dependency at a
+  time; pin the library's behaviour with tests before swapping it out; no
+  commit without approval; pass 7 presents its comparison before
+  implementing. Added a keep-list (crypto, auth, parsers for untrusted
+  input, libraries our language rules name) that passes 2, 3 and 7 may not
+  replace with local code.
+- **Extended:** `CLAUDE.md` § Code Style gained one always-loaded bullet
+  covering the other direction, adding a dependency, which the source does
+  not address.
+
+**Rejected:**
+- The tagline "Third-party libraries must all die" — contradicts the
+  source's own pass 7 ("retain specialized libraries when replacement is a
+  poor tradeoff") and our Rust rules, which require `thiserror` and
+  `zeroize`. An agent reading it literally would over-remove.
+- Auto-triggering skill or blocking agent as the mechanism — removing
+  dependencies should not start without the user asking. Chosen by the
+  repo owner 2026-12-08.
+
+**Status:** fully adopted
+
+**Follow-ups:**
+- `/trim-deps` has not yet been run against a real project. After the first
+  full run (all eight passes on one repo), revisit the keep-list and whether
+  pass 3 and pass 7 should merge.
+- Record the original URL here if it is found.
+
 ## 2026-04-16: ask-questions-if-underspecified (trailofbits/skills)
 
 **Source type:** URL (GitHub directory)
