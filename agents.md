@@ -45,7 +45,7 @@ fits the need.
 **Decision tree:**
 
 1. Is this a multi-step workflow the user explicitly kicks off? → **Command**
-   (e.g., `/pr`, `/release-alph`, `/config-scout`)
+   (e.g., `/pr`, `/trim-deps`, `/release-alph`, `/config-scout`)
 2. Does it need context isolation, autonomous multi-step analysis, or persistent
    memory? → **Agent** (e.g., tdd-guardian, pr-reviewer)
 3. Is it reusable domain knowledge that Claude should auto-surface when
@@ -223,7 +223,7 @@ have 20 turns.
 | `external-learn.md` | External intake scout — compares external skills/plugins against this repo, produces review reports in `plans/` |
 | `use-case-data-patterns.md` | Analyses use case and data modelling patterns |
 | `skills/` | On-demand skills (testing-anti-patterns, hexagonal-architecture, etc.) |
-| `commands/` | Slash commands (`/pr`, `/generate-pr-review`) |
+| `commands/` | Slash commands (`/pr`, `/generate-pr-review`, `/trim-deps`) |
 | `hooks/` | Programmatic TDD enforcement (edit guard, stop guard, pre-commit) |
 | `scripts/` | Repo checks: `check-phase-plan.sh` (structure of the phase-plan skill text), `audit-checks.sh` (the shell checks `/audit` runs), and their tests |
 | `REFINEMENTS.md` | Global refinement-proposal ledger — managed by `learn`, fed by `external-learn` via user promotion |
