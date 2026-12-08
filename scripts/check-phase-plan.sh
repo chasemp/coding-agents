@@ -108,7 +108,7 @@ p3-deliverable|skills/phase-plan/pass3.md|Steps|**Deliverable anchor.**
 p3-ready|skills/phase-plan/pass3.md|Output|every walk-through answer is written into the plan and re-checked
 p3-walkthrough|skills/phase-plan/pass3.md|Output|`walk-through.md`
 p3-next-pass|skills/phase-plan/pass3.md|Output|`pass1.md` § Next pass handoff
-claude-md-walkthrough|CLAUDE.md|Explaining Design and Protocol Work|one per message for any list of decisions
+claude-md-walkthrough|CLAUDE.md|Reply Defaults|A set of decisions is walked through one per message
 aq-walkthrough|skills/ask-questions-if-underspecified.md|Relationship to phase-plan|decision-first walk-through
 tpl-problem|skills/phase-plan.md|Problem Statement|## Problem Statement
 tpl-reasoning|skills/phase-plan.md|Reasoning|## Reasoning
