@@ -46,6 +46,7 @@ TRACKING, DEPLOYMENT, DECISIONS, ARCHITECTURE, PATTERN, REPO-GRAMMAR) plus
 |------|---------|
 | `CLAUDE.md` | Core TDD, type safety, code style, and workflow guidelines |
 | `agents.md` | Agent setup guide, orchestration sequences, and decision tree |
+| `user-defaults.md` | Rules for every session under any identity: subagent model, feedback tone, diagrams, progress output |
 | `*.md` (root) | Agent definitions (tdd-guardian, py-enforcer, pr-reviewer, etc.) |
 | `skills/` | On-demand skill definitions (testing-anti-patterns, hexagonal-architecture, etc.) |
 | `commands/` | Slash commands (pr, generate-pr-review, trim-deps) |
@@ -68,7 +69,11 @@ Add to `~/.claude/CLAUDE.md`:
 ```markdown
 @coding-agents/CLAUDE.md
 @coding-agents/agents.md
+@coding-agents/user-defaults.md
 ```
+
+A config directory other than `~/.claude` (`CLAUDE_CONFIG_DIR`) does not load
+`~/.claude/CLAUDE.md`; its own `CLAUDE.md` imports the same three files by absolute path.
 
 The symlink means edits to the working copy are immediately live — no sync step needed.
 

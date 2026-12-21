@@ -211,6 +211,7 @@ have 20 turns.
 | File | Role |
 |------|------|
 | `CLAUDE.md` | Core TDD/type-safety/style rules — loaded globally |
+| `user-defaults.md` | Rules for every session under any identity (subagent model, feedback tone, diagrams, progress output) — imported by each user-level `CLAUDE.md` |
 | `tdd-guardian.md` | Enforces RED-GREEN-REFACTOR, catches test-after violations |
 | `py-enforcer.md` | Enforces Python type annotations, immutability, no standalone `Any` |
 | `rust-enforcer.md` | Enforces Rust safety/idiom discipline (no `unwrap()` in production, `Result<T, E>`, `Zeroize` for secrets, `// SAFETY:` comments on `unsafe`, doc comments on public items, `clippy::pedantic`) |
